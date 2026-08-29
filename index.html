@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITAgency - Next-Gen Technology Solutions</title>
+  <meta name="description" content="Modern tech and digital agency website for web development, mobile apps, cloud solutions, and digital innovation." />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========================================================
+       1. ANIMATED INTRO PRELOADER (MINIMAL & SLEEK)
+  ======================================================== -->
+  <div id="intro-screen" class="intro-screen">
+    <div class="intro-ambient-glow"></div>
+
+    <!-- Minimal Skip Button -->
+    <div class="intro-skip-wrapper">
+      <button id="intro-skip-btn" class="btn-skip">
+        <span>Skip</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+
+    <!-- Central Clean Animated Core -->
+    <div class="intro-center">
+      <div class="gyro-container">
+        <div class="gyro-ring ring-1"></div>
+        <div class="gyro-ring ring-2"></div>
+        <div class="gyro-glow"></div>
+        
+        <div class="logo-box">
+          <div class="logo-inner">
+            <span class="brand-cyan logo-it">IT</span>
+          </div>
+        </div>
+      </div>
+
+      <h1 class="intro-title">
+        <span class="brand-cyan">IT</span><span class="brand-white">AGENCY</span>
+      </h1>
+      <p class="intro-desc">
+        Next-Gen Digital Solutions & Cloud Systems
+      </p>
+
+      <!-- Simple Progress Meter -->
+      <div class="progress-box">
+        <div class="progress-header">
+          <div class="loading-label">
+            <i class="fa-solid fa-sparkles animate-spin text-cyan"></i>
+            <span>Loading</span>
+          </div>
+          <span id="loading-pct" class="loading-pct">0%</span>
+        </div>
+
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress" class="scroll-progress-bar"></div>
+
+  <!-- ========================================================
+       2. NAVIGATION BAR
+  ======================================================== -->
+  <header id="navbar" class="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-cube"></i>
+        </div>
+        <span class="brand-name"><span class="brand-cyan">IT</span>AGENCY</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="nav-links">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#tech" class="nav-link">Technologies</a>
+        <a href="#why-us" class="nav-link">Why Us</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="btn-icon" title="Toggle Dark/Light Mode">
+          <i class="fa-solid fa-sun" id="theme-icon"></i>
+        </button>
+
+        <button id="replay-intro-btn" class="btn-replay" title="Replay Opening Intro Animation">
+          <i class="fa-solid fa-sparkles animate-spin"></i>
+          <span>Intro</span>
+        </button>
+
+        <button id="nav-quote-btn" class="btn-primary">
+          <i class="fa-solid fa-calculator"></i>
+          <span>Get Quotes</span>
+        </button>
+
+        <!-- Mobile Menu Hamburger -->
+        <button id="mobile-menu-btn" class="btn-icon mobile-only" aria-label="Toggle Navigation">
+          <i class="fa-solid fa-bars" id="menu-icon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Dropdown -->
+    <div id="mobile-menu" class="mobile-menu">
+      <a href="#hero" class="mobile-link">Home</a>
+      <a href="#services" class="mobile-link">Services</a>
+      <a href="#projects" class="mobile-link">Projects</a>
+      <a href="#tech" class="mobile-link">Technologies</a>
+      <a href="#why-us" class="mobile-link">Why Us</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+      <div class="mobile-cta">
+        <button class="btn-primary w-full" onclick="openQuoteModal()">Get Instant Quote</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================
+       3. HERO SECTION
+  ======================================================== -->
+  <section id="hero" class="hero-section">
+    <!-- Interactive Background Particles -->
+    <canvas id="particle-canvas" class="particle-canvas"></canvas>
+
+    <div class="hero-glow-1"></div>
+    <div class="hero-glow-2"></div>
+
+    <div class="container hero-container">
+      <div class="hero-content">
+        <!-- Live Status Pill -->
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          <span>⚡ Next-Generation Digital Innovation & Engineering</span>
+        </div>
+
+        <h1 class="hero-title">
+          We Build <span class="gradient-text">Intelligent</span> Digital Systems & Cloud Platforms
+        </h1>
+
+        <p class="hero-subtitle">
+          From full-stack custom web applications and native mobile apps to AI-driven automation and zero-trust cloud infrastructure.
+        </p>
+
+        <!-- Action Buttons -->
+        <div class="hero-buttons">
+          <button onclick="openQuoteModal()" class="btn-primary btn-large shadow-glow">
+            <span>Start Your Project</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+
+          <a href="#services" class="btn-secondary btn-large">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Explore Services</span>
+          </a>
+        </div>
+
+        <!-- Metric Counter Grid -->
+        <div class="hero-stats">
+          <div class="stat-card">
+            <div class="stat-num" data-target="99.9">0</div>
+            <span class="stat-unit">%</span>
+            <div class="stat-label">SLA Uptime Guarantee</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" data-target="250">0</div>
+            <span class="stat-unit">+</span>
+            <div class="stat-label">Projects Delivered</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" data-target="15">0</div>
+            <span class="stat-unit">M+</span>
+            <div class="stat-label">Active Global Users</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Visual Card (Interactive 3D Hologram Preview) -->
+      <div class="hero-visual">
+        <div class="visual-card">
+          <div class="visual-header">
+            <div class="window-dots">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green"></span>
+            </div>
+            <span class="window-title">cloud_architecture_core.ts</span>
+          </div>
+
+          <div class="visual-body">
+            <div class="code-line"><span class="code-keyword">import</span> { QuantumEngine } <span class="code-keyword">from</span> <span class="code-string">'@itagency/core'</span>;</div>
+            <div class="code-line"><span class="code-keyword">const</span> deployment = <span class="code-keyword">await</span> QuantumEngine.deploy({</div>
+            <div class="code-line indent"><span class="code-param">scale</span>: <span class="code-string">'auto-global'</span>,</div>
+            <div class="code-line indent"><span class="code-param">security</span>: <span class="code-string">'zero-trust-e2ee'</span>,</div>
+            <div class="code-line indent"><span class="code-param">aiOptimization</span>: <span class="code-bool">true</span></div>
+            <div class="code-line">});</div>
+            <div class="code-status">
+              <i class="fa-solid fa-circle-check text-emerald"></i>
+              <span>Cluster deployed to 12 edge regions (2.4ms)</span>
+            </div>
+          </div>
+
+          <div class="floating-badge badge-top-right">
+            <i class="fa-solid fa-shield-virus text-cyan"></i>
+            <span>SOC2 Type II Certified</span>
+          </div>
+
+          <div class="floating-badge badge-bottom-left">
+            <i class="fa-solid fa-chart-line text-emerald"></i>
+            <span>4.9/5 Rating (120+ Reviews)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       4. SERVICES SECTION
+  ======================================================== -->
+  <section id="services" class="section services-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">
+          <i class="fa-solid fa-bolt text-cyan"></i>
+          <span>Full-Spectrum Capabilities</span>
+        </div>
+        <h2 class="section-title">
+          Our <span class="gradient-text">Services</span>
+        </h2>
+        <p class="section-desc">
+          High-performance technology capabilities designed to accelerate growth, secure infrastructure, and delight users.
+        </p>
+      </div>
+
+      <!-- 6 Multi-Colored Services Grid -->
+      <div class="services-grid">
+        <!-- Service 1: Web Dev (Cyan) -->
+        <div class="service-card theme-cyan" onclick="openServiceDetail('web')">
+          <div class="card-glow"></div>
+          <div class="card-top">
+            <span class="service-tag">Web Engineering</span>
+            <span class="service-num">01</span>
+          </div>
+          <div class="service-icon-box">
+            <i class="fa-solid fa-code"></i>
+          </div>
+          <h3 class="service-name">Web Development</h3>
+          <p class="service-text">
+            Enterprise-grade Single Page Applications, full-stack React/Next.js systems, and ultra-fast headless web architectures.
+          </p>
+          <div class="card-bottom">
+            <span class="btn-text">Learn Capabilities <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+        <!-- Service 2: Mobile App (Purple) -->
+        <div class="service-card theme-purple" onclick="openServiceDetail('mobile')">
+          <div class="card-glow"></div>
+          <div class="card-top">
+            <span class="service-tag">Mobile Platforms</span>
+            <span class="service-num">02</span>
+          </div>
+          <div class="service-icon-box">
+            <i class="fa-solid fa-mobile-screen"></i>
+          </div>
+          <h3 class="service-name">Mobile Apps (iOS & Android)</h3>
+          <p class="service-text">
+            Native and cross-platform Flutter/React Native mobile applications with offline-first sync and biometric security.
+          </p>
+          <div class="card-bottom">
+            <span class="btn-text">Learn Capabilities <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+        <!-- Service 3: Cloud Solutions (Amber) -->
+        <div class="service-card theme-amber" onclick="openServiceDetail('cloud')">
+          <div class="card-glow"></div>
+          <div class="card-top">
+            <span class="service-tag">Infrastructure</span>
+            <span class="service-num">03</span>
+          </div>
+          <div class="service-icon-box">
+            <i class="fa-solid fa-cloud"></i>
+          </div>
+          <h3 class="service-name">Cloud & DevOps</h3>
+          <p class="service-text">
+            Scalable AWS, GCP & Azure Kubernetes architectures, automated CI/CD pipelines, and zero-downtime serverless microservices.
+          </p>
+          <div class="card-bottom">
+            <span class="btn-text">Learn Capabilities <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+        <!-- Service 4: UI/UX (Emerald) -->
+        <div class="service-card theme-emerald" onclick="openServiceDetail('uiux')">
+          <div class="card-glow"></div>
+          <div class="card-top">
+            <span class="service-tag">Design Systems</span>
+            <span class="service-num">04</span>
+          </div>
+          <div class="service-icon-box">
+            <i class="fa-solid fa-pen-nib"></i>
+          </div>
+          <h3 class="service-name">UI/UX Product Design</h3>
+          <p class="service-text">
+            Conversion-driven user experiences, interactive prototypes, design tokens, and comprehensive design system libraries.
+          </p>
+          <div class="card-bottom">
+            <span class="btn-text">Learn Capabilities <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+        <!-- Service 5: Marketing & SEO (Rose) -->
+        <div class="service-card theme-rose" onclick="openServiceDetail('marketing')">
+          <div class="card-glow"></div>
+          <div class="card-top">
+            <span class="service-tag">Growth</span>
+            <span class="service-num">05</span>
+          </div>
+          <div class="service-icon-box">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+          <h3 class="service-name">Digital Marketing & SEO</h3>
+          <p class="service-text">
+            Data-backed search engine optimization, programmatic advertising, performance funnel optimization, and viral campaigns.
+          </p>
+          <div class="card-bottom">
+            <span class="btn-text">Learn Capabilities <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+        <!-- Service 6: Data & AI (Violet) -->
+        <div class="service-card theme-violet" onclick="openServiceDetail('analytics')">
+          <div class="card-glow"></div>
+          <div class="card-top">
+            <span class="service-tag">Intelligence</span>
+            <span class="service-num">06</span>
+          </div>
+          <div class="service-icon-box">
+            <i class="fa-solid fa-database"></i>
+          </div>
+          <h3 class="service-name">Data Analytics & AI</h3>
+          <p class="service-text">
+            Predictive machine learning pipelines, LLM fine-tuning, automated business intelligence dashboards, and big data warehousing.
+          </p>
+          <div class="card-bottom">
+            <span class="btn-text">Learn Capabilities <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       5. INTERACTIVE TECH STACK
+  ======================================================== -->
+  <section id="tech" class="section tech-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">
+          <i class="fa-solid fa-microchip text-cyan"></i>
+          <span>Modern Tooling</span>
+        </div>
+        <h2 class="section-title">
+          Technologies We <span class="gradient-text">Master</span>
+        </h2>
+      </div>
+
+      <!-- Tech Tabs -->
+      <div class="tech-tabs">
+        <button class="tech-tab active" onclick="switchTechTab('frontend')">Frontend</button>
+        <button class="tech-tab" onclick="switchTechTab('backend')">Backend & APIs</button>
+        <button class="tech-tab" onclick="switchTechTab('cloud')">Cloud & DevOps</button>
+        <button class="tech-tab" onclick="switchTechTab('mobile')">Mobile</button>
+        <button class="tech-tab" onclick="switchTechTab('ai')">AI & Data</button>
+      </div>
+
+      <!-- Tech Badges Container -->
+      <div id="tech-badges-grid" class="tech-badges-grid">
+        <!-- Rendered dynamically via JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       6. FEATURED PROJECTS SHOWCASE
+  ======================================================== -->
+  <section id="projects" class="section projects-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">
+          <i class="fa-solid fa-trophy text-cyan"></i>
+          <span>Proven Track Record</span>
+        </div>
+        <h2 class="section-title">
+          Featured <span class="gradient-text">Case Studies</span>
+        </h2>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="project-filters">
+        <button class="filter-btn active" onclick="filterProjects('all')">All Work</button>
+        <button class="filter-btn" onclick="filterProjects('web')">Web Platforms</button>
+        <button class="filter-btn" onclick="filterProjects('mobile')">Mobile Apps</button>
+        <button class="filter-btn" onclick="filterProjects('cloud')">Cloud & AI</button>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projects-grid" class="projects-grid">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       7. WHY CHOOSE US
+  ======================================================== -->
+  <section id="why-us" class="section why-section">
+    <div class="container">
+      <div class="why-grid">
+        <div class="why-content">
+          <div class="section-badge">
+            <i class="fa-solid fa-shield-halved text-cyan"></i>
+            <span>Engineering Excellence</span>
+          </div>
+          <h2 class="section-title text-left">
+            Why Enterprise Leaders <span class="gradient-text">Trust ITAgency</span>
+          </h2>
+          <p class="section-desc text-left">
+            We don't just write code; we engineer resilient digital ecosystems that give your business an undeniable competitive edge.
+          </p>
+
+          <div class="feature-list">
+            <div class="feature-item">
+              <div class="feature-icon"><i class="fa-solid fa-gauge-high text-cyan"></i></div>
+              <div>
+                <h4>Sub-Second Performance</h4>
+                <p>Engineered for maximum Core Web Vitals and lightning fast database response times.</p>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <div class="feature-icon"><i class="fa-solid fa-lock text-purple"></i></div>
+              <div>
+                <h4>Zero-Trust Security</h4>
+                <p>Enterprise encryption, automated dependency audits, and strict compliance standards.</p>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <div class="feature-icon"><i class="fa-solid fa-headset text-emerald"></i></div>
+              <div>
+                <h4>24/7 Dedicated Support</h4>
+                <p>Real-time telemetry monitoring, guaranteed SLAs, and continuous integration updates.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="why-banner">
+          <div class="glass-card">
+            <div class="quote-header">
+              <i class="fa-solid fa-quote-left quote-mark"></i>
+              <div class="client-rating">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+            <p class="quote-text">
+              "ITAgency transformed our entire legacy architecture into a high-speed cloud platform in under 3 months. Our operational costs dropped by 45% while handling 5x more user traffic."
+            </p>
+            <div class="quote-author">
+              <div class="author-avatar">EM</div>
+              <div>
+                <strong class="author-name">Elena Rostova</strong>
+                <span class="author-role">CTO at NexaCorp Global</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       8. CONTACT & FOOTER
+  ======================================================== -->
+  <footer id="contact" class="footer">
+    <div class="container footer-container">
+      <div class="footer-col brand-col">
+        <a href="#hero" class="nav-brand">
+          <div class="brand-icon"><i class="fa-solid fa-cube"></i></div>
+          <span class="brand-name"><span class="brand-cyan">IT</span>AGENCY</span>
+        </a>
+        <p class="footer-desc">
+          Building resilient, scalable software products for forward-thinking startups and global enterprises.
+        </p>
+        <div class="social-links">
+          <a href="#" class="social-btn"><i class="fa-brands fa-github"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-discord"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-title">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="javascript:void(0)" onclick="replayIntro()" class="replay-link">⚡ Replay Intro</a></li>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#projects">Portfolio</a></li>
+          <li><a href="#tech">Technologies</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-title">Services</h4>
+        <ul class="footer-links">
+          <li><a href="javascript:void(0)" onclick="openQuoteModal('Web Development')">Web Development</a></li>
+          <li><a href="javascript:void(0)" onclick="openQuoteModal('Mobile App')">Mobile Applications</a></li>
+          <li><a href="javascript:void(0)" onclick="openQuoteModal('Cloud & DevOps')">Cloud Architecture</a></li>
+          <li><a href="javascript:void(0)" onclick="openQuoteModal('UX/UI Design')">UX/UI Design Systems</a></li>
+          <li><a href="javascript:void(0)" onclick="openQuoteModal('Data & AI')">Data & Machine Learning</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-title">Newsletter</h4>
+        <p class="newsletter-text">Stay ahead with the latest architectural insights & tech trends.</p>
+        <form onsubmit="handleNewsletter(event)" class="newsletter-form">
+          <input type="email" id="newsletter-email" required placeholder="Enter work email..." class="newsletter-input" />
+          <button type="submit" class="btn-primary btn-newsletter"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+        <div id="newsletter-success" class="newsletter-success-msg hidden">
+          <i class="fa-solid fa-circle-check"></i> Subscribed successfully!
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-flex">
+        <span>© 2026 ITAgency Technologies Inc. All rights reserved.</span>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Security Protocol</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================
+       9. MODAL: GET PROJECT QUOTE (ESTIMATOR)
+  ======================================================== -->
+  <div id="quote-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <!-- Modal Top Hero Visual Banner -->
+      <div class="modal-hero">
+        <div class="modal-hero-glow"></div>
+        <div class="modal-hero-content">
+          <span class="modal-badge"><i class="fa-solid fa-sparkles"></i> SMART AI ESTIMATOR</span>
+          <h3 class="modal-title">Get Project Quote</h3>
+          <p class="modal-subtitle">Instant scope estimation & guaranteed delivery SLA</p>
+        </div>
+        <button class="modal-close-btn" onclick="closeQuoteModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <!-- Modal Body Form -->
+      <div class="modal-body">
+        <div id="quote-form-container">
+          <!-- Stepper Indicator -->
+          <div class="stepper-bar">
+            <div class="step-segment active" id="step-seg-1">
+              <span>01 SERVICES</span>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-segment" id="step-seg-2">
+              <span>02 SCOPE & BUDGET</span>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-segment" id="step-seg-3">
+              <span>03 CONTACT</span>
+              <div class="step-line"></div>
+            </div>
+          </div>
+
+          <!-- Step 1: Services Selection -->
+          <div id="quote-step-1" class="quote-step">
+            <h4 class="step-heading"><i class="fa-solid fa-bolt text-cyan"></i> Select Required Services</h4>
+            <div class="service-pill-grid">
+              <button type="button" class="service-pill active" data-id="web" data-cost="1500" onclick="toggleQuoteService(this)">
+                <i class="fa-solid fa-code"></i>
+                <div class="pill-info">
+                  <strong>Web Development</strong>
+                  <span>From $1,500</span>
+                </div>
+                <span class="pill-check">✓</span>
+              </button>
+
+              <button type="button" class="service-pill" data-id="mobile" data-cost="2400" onclick="toggleQuoteService(this)">
+                <i class="fa-solid fa-mobile-screen"></i>
+                <div class="pill-info">
+                  <strong>Mobile App (iOS/Android)</strong>
+                  <span>From $2,400</span>
+                </div>
+                <span class="pill-check">✓</span>
+              </button>
+
+              <button type="button" class="service-pill" data-id="cloud" data-cost="1200" onclick="toggleQuoteService(this)">
+                <i class="fa-solid fa-cloud"></i>
+                <div class="pill-info">
+                  <strong>Cloud & DevOps</strong>
+                  <span>From $1,200</span>
+                </div>
+                <span class="pill-check">✓</span>
+              </button>
+
+              <button type="button" class="service-pill" data-id="uiux" data-cost="900" onclick="toggleQuoteService(this)">
+                <i class="fa-solid fa-pen-nib"></i>
+                <div class="pill-info">
+                  <strong>UX/UI Design System</strong>
+                  <span>From $900</span>
+                </div>
+                <span class="pill-check">✓</span>
+              </button>
+
+              <button type="button" class="service-pill" data-id="marketing" data-cost="800" onclick="toggleQuoteService(this)">
+                <i class="fa-solid fa-chart-line"></i>
+                <div class="pill-info">
+                  <strong>Digital Marketing & SEO</strong>
+                  <span>From $800</span>
+                </div>
+                <span class="pill-check">✓</span>
+              </button>
+
+              <button type="button" class="service-pill" data-id="analytics" data-cost="1800" onclick="toggleQuoteService(this)">
+                <i class="fa-solid fa-database"></i>
+                <div class="pill-info">
+                  <strong>Data Analytics & AI</strong>
+                  <span>From $1,800</span>
+                </div>
+                <span class="pill-check">✓</span>
+              </button>
+            </div>
+
+            <!-- Dynamic Estimated Price Box -->
+            <div class="estimate-box">
+              <div>
+                <span class="est-label">Calculated Investment Range</span>
+                <div class="est-value" id="est-price-display">$1,500 - $2,025</div>
+              </div>
+              <div class="est-details">
+                <div>✓ Full Source Code & 12M SLA</div>
+                <div>✓ Complete Technical Architecture</div>
+              </div>
+            </div>
+
+            <div class="step-nav right">
+              <button type="button" class="btn-primary" onclick="goToStep(2)">
+                <span>Continue to Scope</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Scope & Budget -->
+          <div id="quote-step-2" class="quote-step hidden">
+            <h4 class="step-heading"><i class="fa-solid fa-sparkles text-cyan"></i> Target Budget & Timeline</h4>
+
+            <label class="input-label">Select Budget Range</label>
+            <div class="budget-grid">
+              <button type="button" class="budget-pill" onclick="selectBudget(this, '<$2,000')">&lt;$2,000 (MVP)</button>
+              <button type="button" class="budget-pill active" onclick="selectBudget(this, '$2,000 - $5,000')">$2,000 - $5,000 (Growth)</button>
+              <button type="button" class="budget-pill" onclick="selectBudget(this, '$5,000 - $15,000')">$5,000 - $15,000 (Scale)</button>
+              <button type="button" class="budget-pill" onclick="selectBudget(this, '$15,000+')">$15,000+ (Enterprise)</button>
+            </div>
+
+            <label class="input-label mt-4">Estimated Timeline</label>
+            <div class="timeline-grid">
+              <button type="button" class="timeline-pill" onclick="selectTimeline(this, '2-4 Weeks')">2-4 Weeks</button>
+              <button type="button" class="timeline-pill active" onclick="selectTimeline(this, '1-2 Months')">1-2 Months</button>
+              <button type="button" class="timeline-pill" onclick="selectTimeline(this, '3+ Months')">3+ Months</button>
+              <button type="button" class="timeline-pill" onclick="selectTimeline(this, 'Flexible')">Flexible</button>
+            </div>
+
+            <div class="step-nav between mt-6">
+              <button type="button" class="btn-secondary" onclick="goToStep(1)">Back</button>
+              <button type="button" class="btn-primary" onclick="goToStep(3)">
+                <span>Contact Details</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 3: Contact & Submit -->
+          <div id="quote-step-3" class="quote-step hidden">
+            <h4 class="step-heading"><i class="fa-solid fa-shield-halved text-cyan"></i> Contact Information</h4>
+
+            <form id="quote-final-form" onsubmit="submitQuoteForm(event)">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="input-label">Full Name *</label>
+                  <input type="text" id="quote-name" required placeholder="Alex Morgan" class="form-input" />
+                </div>
+                <div class="form-group">
+                  <label class="input-label">Work Email *</label>
+                  <input type="email" id="quote-email" required placeholder="alex@company.com" class="form-input" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="input-label">Phone Number</label>
+                <input type="tel" id="quote-phone" placeholder="+1 (555) 000-0000" class="form-input" />
+              </div>
+
+              <div class="form-group">
+                <label class="input-label">Project Brief / Goals</label>
+                <textarea id="quote-brief" rows="3" placeholder="Tell us about the project goals, integrations..." class="form-input resize-none"></textarea>
+              </div>
+
+              <div class="step-nav between mt-4">
+                <button type="button" class="btn-secondary" onclick="goToStep(2)">Back</button>
+                <button type="submit" class="btn-primary shadow-glow">
+                  <i class="fa-solid fa-paper-plane"></i>
+                  <span>Submit Quote Request</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Success Celebration Screen -->
+        <div id="quote-success" class="quote-success-view hidden">
+          <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+          <h3 class="success-title">Quote Request Received!</h3>
+          <p class="success-desc">
+            Thank you! Our senior solutions architect will review your project details and respond within 2 business hours.
+          </p>
+          <div class="quote-summary-box" id="quote-summary-info">
+            <!-- Injected via JS -->
+          </div>
+          <button class="btn-primary" onclick="closeQuoteModal()">Back to Website</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       10. FLOATING AI ASSISTANT WIDGET
+  ======================================================== -->
+  <div class="ai-widget-wrapper">
+    <!-- Chat Window -->
+    <div id="ai-chat-window" class="ai-chat-window hidden">
+      <div class="ai-chat-header">
+        <div class="ai-avatar">
+          <i class="fa-solid fa-robot"></i>
+        </div>
+        <div class="ai-header-info">
+          <strong>ITAgency AI Assistant</strong>
+          <span class="status-online"><span class="dot"></span> Online</span>
+        </div>
+        <button class="btn-close-chat" onclick="toggleAIChat()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="ai-chat-body" id="ai-chat-body">
+        <div class="chat-msg bot">
+          <div class="msg-bubble">
+            👋 Hello! I am your AI Solutions assistant. Ask me about our services, pricing estimates, tech stack, or booking a consultation!
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Suggestion Chips -->
+      <div class="ai-chips">
+        <button onclick="sendQuickPrompt('What services do you offer?')">🛠️ Services</button>
+        <button onclick="sendQuickPrompt('How much does a web app cost?')">💰 Pricing</button>
+        <button onclick="sendQuickPrompt('What is your tech stack?')">⚡ Tech Stack</button>
+      </div>
+
+      <form onsubmit="handleAIChatSubmit(event)" class="ai-chat-input-bar">
+        <input type="text" id="ai-input" placeholder="Ask a question..." autocomplete="off" />
+        <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+      </form>
+    </div>
+
+    <!-- Floating Toggle Button -->
+    <button id="ai-chat-toggle-btn" class="ai-toggle-btn" onclick="toggleAIChat()" title="Chat with AI Assistant">
+      <i class="fa-solid fa-comments" id="chat-btn-icon"></i>
+      <span class="chat-pulse"></span>
+    </button>
+  </div>
+
+  <!-- Scroll to top button -->
+  <button id="scroll-top-btn" class="scroll-top-btn hidden" onclick="scrollToTop()" title="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- External JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
